@@ -24,11 +24,17 @@ Keep the draft and a short completion checklist in `.scratch/<slug>/por.md` and 
 
 3. Draft for readers who have not seen the chat, using the writing criteria below. Match the user's requested language or the target document's language. Keep what the reader needs to assess the problem, solution, scope, risks, dependencies, and milestones. Refer back to the spec or discussion for detailed decisions such as schemas, retry thresholds, and test fixtures. Bring a detail into the POR when it changes a decision the reviewer needs to make. This step is complete when a reader can explain why the work matters, how the solution works, and what remains undecided.
 
-4. Check that the draft represents the agreed scope and decisions accurately, links have real destinations, and the architecture explains interactions. Resolve contradictions and unsupported claims. Give the author the draft for review and flag any open questions that affect scope, rationale, or delivery. Stop at the draft for draft-only requests. For a Google Doc write, proceed once the author approves the draft for the named destination. An explicit request to write a specific draft the author has already reviewed counts as approval.
+4. Check that the draft represents the agreed scope and decisions accurately, links have real destinations, the architecture explains interactions, and the draft meets the length limit below. Resolve contradictions and unsupported claims. Give the author the draft for review and flag any open questions that affect scope, rationale, or delivery. Stop at the draft for draft-only requests. For a Google Doc write, proceed once the author approves the draft for the named destination. An explicit request to write a specific draft the author has already reviewed counts as approval.
 
-5. Re-read the affected document content before writing. If it changed, reconcile against the latest version. Return to author review if reconciliation requires a material change to the approved draft or a decision about conflicting edits. Apply the scoped update with native headings and clickable links where supported. Read back the result and verify content, section order, link targets, and preservation of unrelated material. If a write fails or its outcome is uncertain, inspect the document before retrying so successful content is not duplicated. Mark completion only for work verified in the document.
+5. Re-read the affected document content before writing. If it changed, reconcile against the latest version. Return to author review if reconciliation requires a material change to the approved draft or a decision about conflicting edits. Apply the scoped update with native headings and clickable links where supported. Read back the result and verify content, section order, link targets, length, and preservation of unrelated material. If a write fails or its outcome is uncertain, inspect the document before retrying so successful content is not duplicated. Mark completion only for work verified in the document.
 
 ## Writing criteria
+
+### Length
+
+Keep the entire POR within six pages, including diagrams, tables, appendices, and references. Count only this POR when it is part of a larger document. Use the supplied template's page setup and readable typography; otherwise use a standard A4 or Letter layout with normal margins and 11-12 pt body text. Meet the limit by condensing prose and linking to supporting detail in existing specs or source documents while retaining the decisions, risks, and dependencies needed to assess the plan.
+
+Check the rendered or exported page count when the tools support it, and revise until it is at most six pages. Record the count and layout in the completion checklist. When actual pagination is unavailable, use a conservative estimate that accounts for language, figures, and tables, record its basis, and tell the author the page limit remains unverified. Recheck after writing or layout changes.
 
 ### Overview
 

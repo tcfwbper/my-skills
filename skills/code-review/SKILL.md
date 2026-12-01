@@ -5,7 +5,7 @@ description: "Review code changes against their issue and PR, grade the risks, a
 
 Review the change, report confirmed findings grouped by risk, and give the human a review order with inline reading notes in Crit. Read code and run bounded checks; edit no project files, commit nothing, push nothing, and post no remote comments. Crit reading notes are the permitted review annotation output. When another skill calls this skill, that caller decides which findings to fix.
 
-End state: the issue and PR context is understood, all five review assignments have a result or an explicit coverage gap, every reported finding is verified against the reviewed revision, the human review order accounts for every changed file, and Crit reading notes are published or their delivery gaps reported. Stop and report when the target or base cannot be resolved, the code cannot be read, or there is no change to review. Report unavailable context as a limitation rather than inventing requirements.
+End state: the issue and PR context is understood, all five review assignments have a result or an explicit coverage gap, every reported finding is verified against the reviewed revision, correctness evidence accounts for every requirement and significant changed behavior, the human review order accounts for every changed file, and Crit reading notes are published or their delivery gaps reported. Stop and report when the target or base cannot be resolved, the code cannot be read, or there is no change to review. Report unavailable context as a limitation rather than inventing requirements.
 
 ## Modes
 
@@ -62,6 +62,12 @@ Assign the final grade by concrete impact, reachability, blast radius, and rever
 
 Use the highest grade supported by evidence, not a hypothetical worst case. List `None found` for empty grades. Report coverage limits separately from risk severity.
 
+## Correctness evidence
+
+Show what supports the change being correct, including when no defects are found. Map every requirement and significant changed behavior to the implementing file and symbol, a concrete input or scenario with its expected outcome, and the evidence that establishes the observed result. Include relevant failure paths and preserved behavior of affected consumers. Reuse the five reviewers' evidence and coordinated checks.
+
+For executed checks, give the reproducible command or procedure, reviewed revision, and observed result with the relevant assertion, output excerpt, or artifact. Tie CI evidence to the reviewed revision and the specific behavior it checks. For static evidence, cite the code path and explain how it produces the expected outcome for the scenario; label it as static inspection. A green suite or `None found` alone does not establish requirement coverage. Mark behavior without sufficient evidence as unverified, state what remains to be checked, and bound the correctness conclusion to the evidence available.
+
 ## Human review order
 
 Plan the route a human reviewer takes through the change so they spend the least time and can assemble the logic as they go. Account for every changed file, including tests, configuration, documentation, deletions, renames, and generated files.
@@ -96,6 +102,11 @@ Scope: <base and head SHAs, local working-tree state, mode and round>
 Checks: <commands and results; CI state; skips and reasons>
 Review coverage: <each subagent: complete | partial; timeout or other gaps>
 Crit notes: <published count; delivery gaps and reasons>
+
+## Correctness evidence
+| Requirement or changed behavior | Implementation | Scenario and expected outcome | Evidence and observed result | Verification gap |
+| --- | --- | --- | --- | --- |
+| <source-backed requirement or behavior> | <file:symbol> | <concrete case> | <executed check, CI artifact, or static trace, with revision and result> | <remaining check or none> |
 
 ## Human review order
 1. <High|Medium|Low> <file:symbol or lines> - <what to verify> - <findings here>
